@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Splitter - Divisor de Archivos SQL</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-database"></i>
+                <h1>SQL Splitter</h1>
+            </div>
+            <p class="subtitle">Divide tus archivos SQL en declaraciones individuales</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Área de subida de archivos -->
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Sube tu archivo SQL</h3>
+                        <p>Arrastra y suelta tu archivo aquí o haz clic para seleccionar</p>
+                        <input type="file" id="fileInput" accept=".sql,.txt" hidden>
+                        <button class="select-btn" onclick="document.getElementById('fileInput').click()">
+                            Seleccionar Archivo
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-details">
+                        <i class="fas fa-file-code"></i>
+                        <span id="fileName"></span>
+                        <span id="fileSize"></span>
+                    </div>
+                    <div class="batch-settings">
+                        <label for="maxPacketSize">Tamaño máximo por consulta (bytes):</label>
+                        <input type="number" id="maxPacketSize" value="1048576" min="1024" max="16777216" class="batch-input">
+                        <small>Similar a max_allowed_packet. Divide INSERT muy grandes automáticamente</small>
+                    </div>
+                    <button class="process-btn" id="processBtn">
+                        <i class="fas fa-cut"></i>
+                        Dividir SQL
+                    </button>
+                </div>
+            </div>
+
+            <!-- Área de resultados -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h3><i class="fas fa-check-circle"></i> Archivo Procesado</h3>
+                    <div class="stats">
+                        <span id="totalStatements"></span>
+                        <span id="totalFiles"></span>
+                    </div>
+                </div>
+
+                <div class="files-list" id="filesList">
+                    <!-- Los archivos se mostrarán aquí dinámicamente -->
+                </div>
+
+                <div class="actions">
+                    <button class="download-all-btn" id="downloadAllBtn">
+                        <i class="fas fa-download"></i>
+                        Descargar Todos
+                    </button>
+                    <button class="new-file-btn" onclick="resetApp()">
+                        <i class="fas fa-plus"></i>
+                        Nuevo Archivo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Área de carga -->
+            <div class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+                <p>Procesando archivo SQL...</p>
+            </div>
+
+            <!-- Área de error -->
+            <div class="error-section" id="errorSection" style="display: none;">
+                <div class="error-content">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Error</h3>
+                    <p id="errorMessage"></p>
+                    <button class="retry-btn" onclick="resetApp()">
+                        <i class="fas fa-redo"></i>
+                        Intentar de Nuevo
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Desarrollado con <i class="fas fa-heart"></i> usando Node.js y sql-split</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
